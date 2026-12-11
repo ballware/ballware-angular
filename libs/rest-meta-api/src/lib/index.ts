@@ -218,7 +218,6 @@ export interface AiApiConfig {
 }
 
 export interface AiChatApiConfig {
-  signonUrl: string,
   chatUrl: string
 }
 
@@ -232,7 +231,7 @@ export function provideAiChatApi()
     [
       {
         provide: AI_CHAT_API,
-        useFactory: (config: AiChatApiConfig) => createAiChatApi(config.signonUrl, config.chatUrl),
+        useFactory: (config: AiChatApiConfig) => createAiChatApi(config.chatUrl),
         deps: [ AI_CHAT_API_CONFIG ]
       },
     ]);

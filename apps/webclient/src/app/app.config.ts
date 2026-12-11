@@ -87,7 +87,6 @@ export const sharedConfig: ApplicationConfig = {
       {
         provide: AI_CHAT_API_CONFIG,
         useFactory: (env: RuntimeEnv) => ({
-          signonUrl: env.BALLWARE_AI_SIGNON_URL,
           chatUrl: env.BALLWARE_AI_CHAT_URL
         } as AiChatApiConfig),
         deps: [ENV]
